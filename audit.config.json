@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "profiles": {
+    "fast": ["readme-structure"],
+    "release": ["readme-structure", "fixture-integrity"]
+  },
+  "checks": [
+    {
+      "id": "readme-structure",
+      "title": "Test repository README structure",
+      "kind": "acceptance",
+      "argv": ["node", "scripts/check-readme.mjs"],
+      "required": true,
+      "timeoutMs": 30000,
+      "requirementIds": ["T0-M7-B"],
+      "acceptanceIds": ["T0-M7-README-01"]
+    },
+    {
+      "id": "fixture-integrity",
+      "title": "Existing sync fixtures remain present",
+      "kind": "test",
+      "argv": ["node", "scripts/check-fixtures.mjs"],
+      "required": true,
+      "timeoutMs": 30000
+    }
+  ]
+}
